@@ -808,3 +808,57 @@ h1, h2, h3 {
   background: var(--terracotta);
   color: var(--white);
 }
+
+/* ---------- UX/SEO polish pass ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Readable link colour in running text (buttons/nav unaffected) */
+main p a:not(.btn),
+main li a:not(.btn),
+.answer a {
+  color: var(--green-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.site-footer a,
+.site-footer p {
+  overflow-wrap: anywhere;
+}
+
+/* Comfortable 44px+ tap targets on touch layouts */
+@media (max-width: 860px) {
+  .site-nav a {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .btn {
+    padding: 0.85rem 1.6rem;
+  }
+}
+
+/* ---------- blog ---------- */
+.post-meta {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-top: -0.5rem;
+}
+
+.prose h2 {
+  margin-top: 2rem;
+}
+
+.prose ul li {
+  margin-bottom: 0.4rem;
+}
+
+.post-card h3 a {
+  text-decoration: none;
+  color: var(--green);
+}
+
+.post-card h3 a:hover {
+  text-decoration: underline;
+}
