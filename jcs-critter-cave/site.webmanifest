@@ -1,0 +1,20 @@
+{
+  "name": "The Critter Cave",
+  "short_name": "Critter Cave",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf4f7",
+  "theme_color": "#cc3d7b",
+  "icons": [
+    {
+      "src": "/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,25 +1,26 @@
 /* ============================================================
    The Critter Cave Rescue Inc. — site styles
+   Pink brand family shared with The Critter Cave (crittercave.com.au).
    Warm, friendly, accessible. No frameworks, no build step.
    ============================================================ */
 
 :root {
-  --cream: #faf6ef;
-  --cream-dark: #f3ecdf;
-  --green: #2f4a3c;
-  --green-dark: #24392e;
-  --green-light: #eef3ec;
-  --terracotta: #c0603d;
-  --terracotta-dark: #a34d2e;
-  --amber: #c98314;
-  --ink: #2b2620;
-  --ink-soft: #5c554b;
+  --cream: #fdf4f7;
+  --cream-dark: #f9e2ec;
+  --green: #b8306e;          /* primary rose — headings, brand */
+  --green-dark: #8e2354;     /* deep rose — hover, footer */
+  --green-light: #fbe9f1;    /* palest pink wash */
+  --terracotta: #cc3d7b;     /* accent / buttons (white text passes AA) */
+  --terracotta-dark: #ad2a63;/* accent hover + small accent text */
+  --amber: #f9c9dc;          /* soft pink highlight */
+  --ink: #4a3a42;
+  --ink-soft: #6d5b64;
   --white: #ffffff;
-  --radius: 14px;
-  --shadow: 0 2px 10px rgba(43, 38, 32, 0.08);
-  --shadow-lift: 0 8px 24px rgba(43, 38, 32, 0.12);
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --radius: 18px;
+  --shadow: 0 2px 10px rgba(74, 58, 66, 0.08);
+  --shadow-lift: 0 8px 24px rgba(74, 58, 66, 0.12);
+  --font-display: "Fredoka", "Baloo 2", Georgia, sans-serif;
+  --font-body: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -289,7 +290,7 @@ h3 {
 .hero p.lede {
   font-size: 1.2rem;
   max-width: 52ch;
-  color: #e7ede5;
+  color: #fbe4ee;
 }
 
 .hero .btn-row {
@@ -341,7 +342,7 @@ section {
 }
 
 .section-green p {
-  color: #e7ede5;
+  color: #fbe4ee;
 }
 
 .eyebrow {
@@ -729,4 +730,170 @@ main li a:not(.btn),
 
 .post-card h3 a:hover {
   text-decoration: underline;
+}
+
+
+/* ============================================================
+   Accessibility & polish pass
+   ============================================================ */
+
+/* Small accent text needs a deeper pink to clear WCAG AA (4.5:1) */
+.eyebrow,
+.card a.more,
+.post-card .more {
+  color: var(--terracotta-dark);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+.section-green a:focus-visible,
+.cta-band a:focus-visible,
+.hero a:focus-visible,
+.site-footer a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---------- blog navigation ---------- */
+.breadcrumb {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.breadcrumb a {
+  color: var(--terracotta-dark);
+  font-weight: 700;
+}
+
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  border-top: 2px dashed var(--cream-dark);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+}
+
+.post-nav a {
+  font-weight: 800;
+  text-decoration: none;
+  max-width: 46%;
+}
+
+@media (max-width: 620px) {
+  .post-nav a {
+    max-width: 100%;
+  }
+}
+
+/* ---------- print ---------- */
+@media print {
+  .site-header,
+  .site-nav,
+  .nav-toggle,
+  .cta-band,
+  .skip-link,
+  .post-nav,
+  .hero-paws {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+
+  .card,
+  details {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+
+  section {
+    padding: 1rem 0;
+  }
+}
+
+
+/* ---------- pink brand treatments (rescue) ---------- */
+body {
+  font-weight: 500;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' opacity='0.18'%3E%3Cpath d='M28 40 q14 -22 30 -6 q-14 22 -30 6z'/%3E%3Cpath d='M110 120 q14 -22 30 -6 q-14 22 -30 6z'/%3E%3Cpath d='M120 30 q4 -18 20 -16 q-2 18 -20 16z'/%3E%3Cpath d='M30 120 q4 -18 20 -16 q-2 18 -20 16z'/%3E%3Ccircle cx='80' cy='80' r='4' fill='%23ffffff' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #b8306e 0%, #8e2354 100%);
+  background-color: var(--green-dark);
+}
+
+.page-hero {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23f2b7d2' stroke-width='2' opacity='0.5'%3E%3Cpath d='M28 40 q14 -22 30 -6 q-14 22 -30 6z'/%3E%3Cpath d='M110 120 q14 -22 30 -6 q-14 22 -30 6z'/%3E%3Cpath d='M120 30 q4 -18 20 -16 q-2 18 -20 16z'/%3E%3Cpath d='M30 120 q4 -18 20 -16 q-2 18 -20 16z'/%3E%3Ccircle cx='80' cy='80' r='4' fill='%23f2b7d2' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #fbd9e8 0%, #f9e2ec 55%, #fdf0f5 100%);
+  background-color: var(--green-light);
+}
+
+.hero .hero-paws {
+  fill: #ffffff;
+  opacity: 0.14;
+}
+
+.badge {
+  background: var(--white);
+  color: var(--green-dark);
+}
+
+blockquote {
+  border-left-color: var(--terracotta);
+}
+
+.feature-figure {
+  background: linear-gradient(150deg, #f2a8c8, var(--terracotta));
 }

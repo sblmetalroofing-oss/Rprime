@@ -30,34 +30,17 @@ Search the HTML files for `TODO` and replace:
 
 ## Hosting on Vercel (free)
 
-The repo `sblmetalroofing-oss/Rprime` is public, so Vercel can deploy this folder directly:
+This repo (`sblmetalroofing-oss/claude-critter-cave-rescue-repo-pbzxbt`) holds both Critter Cave sites, so Vercel can deploy this folder directly:
 
-1. In the Vercel dashboard: **Add New → Project → Import** `sblmetalroofing-oss/Rprime`.
+1. In the Vercel dashboard: **Add New → Project → Import** `sblmetalroofing-oss/claude-critter-cave-rescue-repo-pbzxbt`.
 2. Set **Root Directory** to `critter-cave-rescue` and **Framework Preset** to "Other" (no build command, output = root).
-3. Set the production branch to `claude/critter-cave-rescue-repo-pbzxbt` (Settings → Git) — or merge to `main` first and leave the default.
-4. Deploy. The included `vercel.json` enables clean URLs, so `/adopt` serves `adopt.html` (matching the canonical URLs), and `404.html` is used automatically.
+3. Deploy. The included `vercel.json` enables clean URLs, so `/adopt` serves `adopt.html` (matching the canonical URLs), and `404.html` is used automatically.
 
 ### Using your own domain (crittercaverescue.org)
 
 1. Project → **Settings → Domains** → add `www.crittercaverescue.org` (and the apex; set it to redirect to www).
 2. At your DNS provider: `CNAME www → cname.vercel-dns.com`, and for the apex an `A` record to `76.76.21.21` (Vercel shows the exact records to copy).
 3. Once it's live and verified, disconnect the domain from Wix.
-
-## Moving this folder into its own repository
-
-This site was developed inside another repo. To give it its own home:
-
-```bash
-# from anywhere on your machine
-git clone --branch claude/critter-cave-rescue-repo-pbzxbt https://github.com/sblmetalroofing-oss/Rprime temp-rprime
-mkdir critter-cave-rescue-site && cp -r temp-rprime/critter-cave-rescue/* critter-cave-rescue-site/
-cd critter-cave-rescue-site
-git init -b main && git add -A && git commit -m "Critter Cave Rescue website"
-# create an empty repo named e.g. critter-cave-rescue on github.com, then:
-git remote add origin https://github.com/sblmetalroofing-oss/critter-cave-rescue.git
-git push -u origin main
-rm -rf ../temp-rprime
-```
 
 ## Improvements over the Wix site
 
@@ -74,3 +57,11 @@ Everything is plain HTML/CSS. Shared styles live in `css/style.css`; each page
 carries its own header/footer, so a nav change means updating each file (a
 worthwhile trade for zero build tooling). Colours are defined once as CSS
 variables at the top of `style.css`.
+
+## Brand
+
+Matches The Critter Cave's pink identity so the rescue and the boarding business read as
+one family: deep rose hero (`#b8306e` → `#8e2354`) with white text, blush section washes,
+rounded Fredoka headings. All colours are CSS variables at the top of `css/style.css`.
+
+Photos go in `assets/` (see `assets/README.md`); generated brand images live in `img/`.

@@ -41,12 +41,11 @@ host. Matches the site's pink botanical branding with rounded display type.
 
 ## Hosting on Vercel (free)
 
-The repo `sblmetalroofing-oss/Rprime` is public, so Vercel can deploy this folder directly:
+This repo (`sblmetalroofing-oss/claude-critter-cave-rescue-repo-pbzxbt`) holds both Critter Cave sites, so Vercel can deploy this folder directly:
 
-1. In the Vercel dashboard: **Add New → Project → Import** `sblmetalroofing-oss/Rprime`.
+1. In the Vercel dashboard: **Add New → Project → Import** `sblmetalroofing-oss/claude-critter-cave-rescue-repo-pbzxbt`.
 2. Set **Root Directory** to `jcs-critter-cave` and **Framework Preset** to "Other" (no build command, output = root).
-3. Set the production branch to `claude/critter-cave-rescue-repo-pbzxbt` (Settings → Git) — or merge to `main` first and leave the default.
-4. Deploy. The included `vercel.json` enables clean URLs, so `/boarding` serves `boarding.html` (matching the canonical URLs), and `404.html` is used automatically.
+3. Deploy. The included `vercel.json` enables clean URLs, so `/boarding` serves `boarding.html` (matching the canonical URLs), and `404.html` is used automatically.
 
 ### Connecting crittercave.com.au
 
@@ -68,3 +67,12 @@ The repo `sblmetalroofing-oss/Rprime` is public, so Vercel can deploy this folde
 Shared styles live in `css/style.css` (colours are CSS variables at the top).
 Pages were generated from a shared header/footer template, so a nav change
 means updating each HTML file — a worthwhile trade for zero build tooling.
+
+## Brand
+
+Pink brand family shared with the rescue site: rose `#b8306e`/`#cc3d7b` accents on a
+blush background, rounded Fredoka headings with Quicksand body text. All colours are
+CSS variables at the top of `css/style.css` — change them once and the whole site follows.
+
+Photos go in `assets/` (see `assets/README.md`); generated brand images (share card,
+home-screen icon, favicon) live in `img/`.

@@ -9,8 +9,9 @@
   --green: #d1477e;
   --green-dark: #b03563;
   --green-light: #fbe9f1;
-  --terracotta: #ee6fa4;
-  --terracotta-dark: #d94f8e;
+  --terracotta: #cc3d7b;      /* buttons/accent — white text passes AA */
+  --terracotta-dark: #ad2a63; /* hover + small accent text */
+  --terracotta-bright: #ee6fa4; /* decorative only */
   --amber: #f9c9dc;
   --ink: #4a3a42;
   --ink-soft: #7d6a74;
@@ -861,4 +862,135 @@ main li a:not(.btn),
 
 .post-card h3 a:hover {
   text-decoration: underline;
+}
+
+
+/* ============================================================
+   Accessibility & polish pass
+   ============================================================ */
+
+/* Small accent text needs a deeper pink to clear WCAG AA (4.5:1) */
+.eyebrow,
+.card a.more,
+.post-card .more {
+  color: var(--terracotta-dark);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+.section-green a:focus-visible,
+.cta-band a:focus-visible,
+.hero a:focus-visible,
+.site-footer a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---------- blog navigation ---------- */
+.breadcrumb {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.breadcrumb a {
+  color: var(--terracotta-dark);
+  font-weight: 700;
+}
+
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  border-top: 2px dashed var(--cream-dark);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+}
+
+.post-nav a {
+  font-weight: 800;
+  text-decoration: none;
+  max-width: 46%;
+}
+
+@media (max-width: 620px) {
+  .post-nav a {
+    max-width: 100%;
+  }
+}
+
+/* ---------- print ---------- */
+@media print {
+  .site-header,
+  .site-nav,
+  .nav-toggle,
+  .cta-band,
+  .skip-link,
+  .post-nav,
+  .hero-paws {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+
+  .card,
+  details {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+
+  section {
+    padding: 1rem 0;
+  }
+}
+
+
+/* ---------- contrast fixes (buttons/testimonial) ---------- */
+.testimonial p {
+  color: var(--white);
 }
