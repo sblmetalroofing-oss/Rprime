@@ -39,11 +39,20 @@ host. Matches the site's pink botanical branding with rounded display type.
 6. **Online booking** — the Wix booking system (cart/points) doesn't carry over to a static site. "Request to Book" buttons route to the contact form; to restore instant booking, connect Square Appointments/Calendly/Setmore and repoint the buttons. Loyalty points need a separate tool if you want to keep them.
 7. **Event banner** — update or remove the Parrots for Purpose (29 Aug) band on `index.html` after the event.
 
-## Hosting for free with GitHub Pages
+## Hosting on Vercel (free)
 
-1. Move this folder into its own repository (same steps as the rescue site — see `critter-cave-rescue/README.md`, swapping folder/repo names).
-2. **Settings → Pages → Deploy from a branch → `main` / root.**
-3. Custom domain: point a `CNAME` record for `www.crittercave.com.au` at `<username>.github.io`, set it in Pages settings, then disconnect the domain from Wix. Tick Enforce HTTPS.
+The repo `sblmetalroofing-oss/Rprime` is public, so Vercel can deploy this folder directly:
+
+1. In the Vercel dashboard: **Add New → Project → Import** `sblmetalroofing-oss/Rprime`.
+2. Set **Root Directory** to `jcs-critter-cave` and **Framework Preset** to "Other" (no build command, output = root).
+3. Set the production branch to `claude/critter-cave-rescue-repo-pbzxbt` (Settings → Git) — or merge to `main` first and leave the default.
+4. Deploy. The included `vercel.json` enables clean URLs, so `/boarding` serves `boarding.html` (matching the canonical URLs), and `404.html` is used automatically.
+
+### Connecting crittercave.com.au
+
+1. Project → **Settings → Domains** → add `www.crittercave.com.au` (and `crittercave.com.au`; set the apex to redirect to www).
+2. At your DNS provider: `CNAME www → cname.vercel-dns.com`, and for the apex an `A` record to `76.76.21.21` (Vercel shows the exact records to copy).
+3. Once it's live and verified, disconnect the domain from Wix.
 
 ## Improvements over the Wix site
 

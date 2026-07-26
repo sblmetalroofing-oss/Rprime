@@ -28,18 +28,20 @@ Search the HTML files for `TODO` and replace:
 6. **Adoptable animals** — add real animal profiles (photo, name, blurb) as cards on `adopt.html`.
 7. **Photos** — replace the illustrated placeholder graphics with real photos of your critters (drop them in `img/` and swap the `<svg>` blocks for `<img>` tags).
 
-## Hosting for free with GitHub Pages
+## Hosting on Vercel (free)
 
-1. Put these files in their own repository (see below).
-2. In the repo: **Settings → Pages → Source: Deploy from a branch → `main` / root**.
-3. Your site is live at `https://<username>.github.io/<repo>/` within a minute.
+The repo `sblmetalroofing-oss/Rprime` is public, so Vercel can deploy this folder directly:
+
+1. In the Vercel dashboard: **Add New → Project → Import** `sblmetalroofing-oss/Rprime`.
+2. Set **Root Directory** to `critter-cave-rescue` and **Framework Preset** to "Other" (no build command, output = root).
+3. Set the production branch to `claude/critter-cave-rescue-repo-pbzxbt` (Settings → Git) — or merge to `main` first and leave the default.
+4. Deploy. The included `vercel.json` enables clean URLs, so `/adopt` serves `adopt.html` (matching the canonical URLs), and `404.html` is used automatically.
 
 ### Using your own domain (crittercaverescue.org)
 
-1. In **Settings → Pages → Custom domain**, enter `www.crittercaverescue.org`.
-2. At your domain registrar, point a `CNAME` record for `www` at `<username>.github.io`.
-3. Once you're happy with the new site, disconnect the domain from Wix.
-4. Tick **Enforce HTTPS** in the Pages settings.
+1. Project → **Settings → Domains** → add `www.crittercaverescue.org` (and the apex; set it to redirect to www).
+2. At your DNS provider: `CNAME www → cname.vercel-dns.com`, and for the apex an `A` record to `76.76.21.21` (Vercel shows the exact records to copy).
+3. Once it's live and verified, disconnect the domain from Wix.
 
 ## Moving this folder into its own repository
 
